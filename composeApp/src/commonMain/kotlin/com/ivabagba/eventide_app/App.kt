@@ -4,7 +4,7 @@ import androidx.compose.runtime.*
 import cafe.adriel.voyager.navigator.Navigator
 import com.ivabagba.eventide_app.ui.LoginScreen
 import com.ivabagba.eventide_app.ui.SplashScreen
-import com.ivabagba.eventide_app.ui.themes.AppTheme
+import com.ivabagba.eventide_app.ui.theme.AppTheme
 
 @Composable
 fun App() {

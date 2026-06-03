@@ -90,6 +90,7 @@ class EventMainScreen(
         var showEventDetail by remember { mutableStateOf(false) }
 
         var showDeleteConfirmation by remember { mutableStateOf(false) }
+        var showLogoutConfirmation by remember { mutableStateOf(false) }
 
         LaunchedEffect(Unit) {
             viewModel.loadEvents(loggedIn.id)
@@ -163,7 +164,7 @@ class EventMainScreen(
                             color = MaterialTheme.colorScheme.surface,
                         ){
                             IconButton(onClick = {
-                                navigator?.pop()
+                                showLogoutConfirmation = true
                             }) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Filled.Logout,
@@ -296,7 +297,7 @@ class EventMainScreen(
             if (showDeleteConfirmation && selectEvent != null) {
                 AlertDialog(
                     onDismissRequest = {
-                        if (viewModel.isDeleting) {
+                        if (!viewModel.isDeleting) {
                             showDeleteConfirmation = false
                         }
                     },
@@ -342,6 +343,42 @@ class EventMainScreen(
                                 showDeleteConfirmation = false
                             },
                             enabled = !viewModel.isDeleting,
+                        ) {
+                            Text("Cancelar")
+                        }
+                    }
+                )
+            }
+            if (showLogoutConfirmation && selectEvent == null) {
+                AlertDialog(
+                    onDismissRequest = {
+                        showLogoutConfirmation = false
+                    },
+                    title = {
+                        Text(text = "Cerrar Sesión")
+                    },
+                    text = {
+                        Text(text = "¿Seguro que quieres cerrar sesión?")
+                    },
+                    confirmButton = {
+                        Button(
+                            onClick = {
+                                showLogoutConfirmation = false
+                                navigator?.pop()
+                            },
+                            colors = ButtonDefaults.buttonColors(
+                                contentColor = MaterialTheme.colorScheme.onError,
+                                containerColor = MaterialTheme.colorScheme.error
+                            )
+                        ) {
+                            Text("Cerrar Sesión")
+                        }
+                    },
+                    dismissButton = {
+                        OutlinedButton(
+                            onClick = {
+                                showLogoutConfirmation = false
+                            }
                         ) {
                             Text("Cancelar")
                         }

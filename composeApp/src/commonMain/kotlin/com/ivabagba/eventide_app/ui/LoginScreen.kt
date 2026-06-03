@@ -163,7 +163,7 @@ class LoginScreen : Screen {
                             Button(
                                 onClick = {
                                     viewModel.onLogin{ loggedIn ->
-                                        navigator?.push(EventMainScreen(loggedIn))
+                                        navigator?.replace(EventMainScreen(loggedIn))
                                     }
                                 },
                                 enabled = !viewModel.isLoading,
