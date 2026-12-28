@@ -4,7 +4,7 @@
 
 Eventide conecta a estudiantes, docentes y administradores con las actividades de su centro. La aplicación ofrece una experiencia compartida entre plataformas y consume una API REST propia que gestiona los usuarios, la visibilidad y las inscripciones.
 
-[Backend REST](https://github.com/IvaBagba/Eventide_Api)
+[Proyecto completo y arquitectura](https://github.com/IvaBagba/Eventide) · [Backend REST](https://github.com/IvaBagba/Eventide_Api)
 
 `Kotlin 2.3.20` · `Compose Multiplatform 1.10.3` · `Material 3` · `Ktor 3.4.3` · `Voyager`
 
